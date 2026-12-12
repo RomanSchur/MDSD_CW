@@ -1,0 +1,85 @@
+<mxfile host="app.diagrams.net">
+  <diagram name="Сторінка-1" id="jVgkLzxWJLuPy8_IdB8N">
+    <mxGraphModel dx="841" dy="364" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="827" pageHeight="1169" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <UserObject label="" mermaidData="{&#xa;  &quot;data&quot;: &quot;flowchart LR\n    Discover[\&quot;&lt;b&gt;DiscoverScreen&lt;/b&gt;&lt;br/&gt;Пошук / Категорія /&lt;br/&gt;Випадкова страва\&quot;]\n    ApiService[\&quot;&lt;b&gt;MealDbApiService&lt;/b&gt;&lt;br/&gt;Retrofit + OkHttp&lt;br/&gt;HTTPS GET\&quot;]\n    TheMealDB[\&quot;&lt;b&gt;TheMealDB API&lt;/b&gt;&lt;br/&gt;search.php&lt;br/&gt;filter.php, random.php\&quot;]\n\n    subgraph RightColumn[\&quot; \&quot;]\n        direction TB\n        Mapper[\&quot;&lt;b&gt;MealMapper&lt;/b&gt;&lt;br/&gt;Конвертація у DishEntity&lt;br/&gt;та розрахунок ціни грн\&quot;]\n        Room[\&quot;&lt;b&gt;Room DishDao&lt;/b&gt;&lt;br/&gt;Збереження до&lt;br/&gt;локального меню\&quot;]\n        Mapper --&gt; Room\n    end\n\n    %% Послідовність кроків та зворотний потік JSON\n    Discover --&gt; ApiService\n    ApiService --&gt;|Запит| TheMealDB\n    TheMealDB -.-&gt;|JSON| ApiService\n    TheMealDB --&gt; Mapper\n\n    %% Приховування технічної рамки для вирівнювання правого стовпця\n    style RightColumn fill:none,stroke:none\n\n    %% Стилізація під оригінал\n    classDef lightGrayBox fill:#f2f2f2,stroke:#222222,stroke-width:1.5px,color:#111111,rx:8,ry:8\n    classDef mediumGrayBox fill:#e5e5e5,stroke:#222222,stroke-width:1.5px,color:#111111,rx:8,ry:8\n    classDef whiteBox fill:#ffffff,stroke:#222222,stroke-width:1.5px,color:#111111,rx:8,ry:8\n\n    class Discover,Mapper lightGrayBox\n    class TheMealDB mediumGrayBox\n    class ApiService,Room whiteBox&quot;,&#xa;  &quot;config&quot;: null,&#xa;  &quot;version&quot;: &quot;12&quot;&#xa;}" id="lufEIjjYoQf6Z1sRl0bh-507">
+          <mxCell connectable="0" parent="1" style="group;transparentBounds=1;editIcon=1;lockedGroup=0;groupPadding=10;" vertex="1">
+            <mxGeometry as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject label="" mermaidId="n:RightColumn" mermaidBaseStyle="html=1;whiteSpace=nowrap;strokeWidth=1;verticalAlign=top;fillColor=none;strokeColor=none;fontColor=#000000;fontFamily=Recursive;fontSize=14;shadow=1;shadowColor=#000000;shadowOffsetX=4;shadowOffsetY=4;shadowBlur=0;shadowOpacity=6;" mermaidBaseValue="" id="lufEIjjYoQf6Z1sRl0bh-508">
+          <mxCell parent="lufEIjjYoQf6Z1sRl0bh-507" style="html=1;whiteSpace=nowrap;strokeWidth=1;verticalAlign=top;fillColor=none;strokeColor=none;fontColor=#000000;fontFamily=Recursive;fontSize=14;shadow=1;shadowColor=#000000;shadowOffsetX=4;shadowOffsetY=4;shadowBlur=0;shadowOpacity=6;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DRecursive;" vertex="1">
+            <mxGeometry height="177" width="376" x="690" y="440" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject label="&lt;font face=&quot;Times New Roman&quot;&gt;&lt;b&gt;MealMapper&lt;/b&gt;&lt;br&gt;Конвертація у DishEntity&lt;br&gt;та розрахунок ціни грн&lt;/font&gt;" mermaidId="n:Mapper" mermaidBaseStyle="html=1;whiteSpace=wrap;strokeWidth=1.5;fillColor=#f2f2f2;strokeColor=#222222;fontColor=#111111;fontFamily=Recursive;fontSize=14;shadow=1;shadowColor=#000000;shadowOffsetX=4;shadowOffsetY=4;shadowBlur=0;shadowOpacity=6;" mermaidBaseValue="&lt;b&gt;MealMapper&lt;/b&gt;&#xa;Конвертація у DishEntity&#xa;та розрахунок ціни грн" id="lufEIjjYoQf6Z1sRl0bh-509">
+          <mxCell parent="lufEIjjYoQf6Z1sRl0bh-508" style="html=1;whiteSpace=wrap;strokeWidth=1.5;fillColor=#f2f2f2;strokeColor=#222222;fontColor=#111111;fontFamily=Recursive;fontSize=14;shadow=1;shadowColor=#000000;shadowOffsetX=4;shadowOffsetY=4;shadowBlur=0;shadowOpacity=6;labelWidth=120;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DRecursive;" vertex="1">
+            <mxGeometry height="129" width="152" x="24" y="24" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject label="&lt;font face=&quot;Times New Roman&quot;&gt;&lt;b&gt;Room DishDao&lt;/b&gt;&lt;br&gt;Збереження до&lt;br&gt;локального меню&lt;/font&gt;" mermaidId="n:Room" mermaidBaseStyle="html=1;whiteSpace=wrap;strokeWidth=1.5;fillColor=default;strokeColor=#222222;fontColor=#111111;fontFamily=Recursive;fontSize=14;shadow=1;shadowColor=#000000;shadowOffsetX=4;shadowOffsetY=4;shadowBlur=0;shadowOpacity=6;" mermaidBaseValue="&lt;b&gt;Room DishDao&lt;/b&gt;&#xa;Збереження до&#xa;локального меню" id="lufEIjjYoQf6Z1sRl0bh-510">
+          <mxCell parent="lufEIjjYoQf6Z1sRl0bh-508" style="html=1;whiteSpace=wrap;strokeWidth=1.5;fillColor=default;strokeColor=#222222;fontColor=#111111;fontFamily=Recursive;fontSize=14;shadow=1;shadowColor=#000000;shadowOffsetX=4;shadowOffsetY=4;shadowBlur=0;shadowOpacity=6;labelWidth=120;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DRecursive;" vertex="1">
+            <mxGeometry height="108" width="152" x="200" y="35" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject label="" mermaidId="e:Mapper-&gt;Room#0" mermaidBaseStyle="edgeStyle=orthogonalEdgeStyle;rounded=1;curved=0;startArrow=none;endArrow=block;endSize=8;jumpStyle=arc;jumpSize=12;strokeColor=#000000;exitX=1;exitY=0.5;entryX=0;entryY=0.5;strokeWidth=2;targetPerimeterSpacing=4;" mermaidBaseValue="" id="lufEIjjYoQf6Z1sRl0bh-511">
+          <mxCell edge="1" parent="lufEIjjYoQf6Z1sRl0bh-508" source="lufEIjjYoQf6Z1sRl0bh-509" style="edgeStyle=orthogonalEdgeStyle;rounded=1;curved=0;startArrow=none;endArrow=block;endSize=8;jumpStyle=arc;jumpSize=12;strokeColor=#000000;exitX=1;exitY=0.5;entryX=0;entryY=0.5;strokeWidth=2;targetPerimeterSpacing=4;" target="lufEIjjYoQf6Z1sRl0bh-510">
+            <mxGeometry relative="1" as="geometry">
+              <Array as="points" />
+            </mxGeometry>
+          </mxCell>
+        </UserObject>
+        <UserObject label="&lt;font face=&quot;Times New Roman&quot;&gt;&lt;b&gt;DiscoverScreen&lt;/b&gt;&lt;br&gt;Пошук / Категорія /&lt;br&gt;Випадкова страва&lt;/font&gt;" mermaidId="n:Discover" mermaidBaseStyle="html=1;whiteSpace=wrap;strokeWidth=1.5;fillColor=#f2f2f2;strokeColor=#222222;fontColor=#111111;fontFamily=Recursive;fontSize=14;shadow=1;shadowColor=#000000;shadowOffsetX=4;shadowOffsetY=4;shadowBlur=0;shadowOpacity=6;" mermaidBaseValue="&lt;b&gt;DiscoverScreen&lt;/b&gt;&#xa;Пошук / Категорія /&#xa;Випадкова страва" id="lufEIjjYoQf6Z1sRl0bh-512">
+          <mxCell parent="lufEIjjYoQf6Z1sRl0bh-507" style="html=1;whiteSpace=wrap;strokeWidth=1.5;fillColor=#f2f2f2;strokeColor=#222222;fontColor=#111111;fontFamily=Recursive;fontSize=14;shadow=1;shadowColor=#000000;shadowOffsetX=4;shadowOffsetY=4;shadowBlur=0;shadowOpacity=6;labelWidth=120;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DRecursive;" vertex="1">
+            <mxGeometry height="108" width="152" x="30" y="475" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject label="&lt;font face=&quot;Times New Roman&quot;&gt;&lt;b&gt;MealDbApiService&lt;/b&gt;&lt;br&gt;Retrofit + OkHttp&lt;br&gt;HTTPS GET&lt;/font&gt;" mermaidId="n:ApiService" mermaidBaseStyle="html=1;whiteSpace=wrap;strokeWidth=1.5;fillColor=default;strokeColor=#222222;fontColor=#111111;fontFamily=Recursive;fontSize=14;shadow=1;shadowColor=#000000;shadowOffsetX=4;shadowOffsetY=4;shadowBlur=0;shadowOpacity=6;" mermaidBaseValue="&lt;b&gt;MealDbApiService&lt;/b&gt;&#xa;Retrofit + OkHttp&#xa;HTTPS GET" id="lufEIjjYoQf6Z1sRl0bh-513">
+          <mxCell parent="lufEIjjYoQf6Z1sRl0bh-507" style="html=1;whiteSpace=wrap;strokeWidth=1.5;fillColor=default;strokeColor=#222222;fontColor=#111111;fontFamily=Recursive;fontSize=14;shadow=1;shadowColor=#000000;shadowOffsetX=4;shadowOffsetY=4;shadowBlur=0;shadowOpacity=6;labelWidth=120;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DRecursive;" vertex="1">
+            <mxGeometry height="108" width="152" x="222" y="475" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject label="&lt;font face=&quot;Times New Roman&quot;&gt;&lt;b&gt;TheMealDB API&lt;/b&gt;&lt;br&gt;search.php&lt;br&gt;filter.php, random.php&lt;/font&gt;" mermaidId="n:TheMealDB" mermaidBaseStyle="html=1;whiteSpace=wrap;strokeWidth=1.5;fillColor=#e5e5e5;strokeColor=#222222;fontColor=#111111;fontFamily=Recursive;fontSize=14;shadow=1;shadowColor=#000000;shadowOffsetX=4;shadowOffsetY=4;shadowBlur=0;shadowOpacity=6;" mermaidBaseValue="&lt;b&gt;TheMealDB API&lt;/b&gt;&#xa;search.php&#xa;filter.php, random.php" id="lufEIjjYoQf6Z1sRl0bh-514">
+          <mxCell parent="lufEIjjYoQf6Z1sRl0bh-507" style="html=1;whiteSpace=wrap;strokeWidth=1.5;fillColor=#e5e5e5;strokeColor=#222222;fontColor=#111111;fontFamily=Recursive;fontSize=14;shadow=1;shadowColor=#000000;shadowOffsetX=4;shadowOffsetY=4;shadowBlur=0;shadowOpacity=6;labelWidth=120;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DRecursive;" vertex="1">
+            <mxGeometry height="129" width="152" x="488" y="464" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject label="" mermaidId="e:Discover-&gt;ApiService#0" mermaidBaseStyle="edgeStyle=orthogonalEdgeStyle;rounded=1;curved=0;startArrow=none;endArrow=block;endSize=8;jumpStyle=arc;jumpSize=12;strokeColor=#000000;exitX=1;exitY=0.5;entryX=0;entryY=0.5;strokeWidth=2;targetPerimeterSpacing=4;" mermaidBaseValue="" id="lufEIjjYoQf6Z1sRl0bh-515">
+          <mxCell edge="1" parent="lufEIjjYoQf6Z1sRl0bh-507" source="lufEIjjYoQf6Z1sRl0bh-512" style="edgeStyle=orthogonalEdgeStyle;rounded=1;curved=0;startArrow=none;endArrow=block;endSize=8;jumpStyle=arc;jumpSize=12;strokeColor=#000000;exitX=1;exitY=0.5;entryX=0;entryY=0.5;strokeWidth=2;targetPerimeterSpacing=4;" target="lufEIjjYoQf6Z1sRl0bh-513">
+            <mxGeometry relative="1" as="geometry">
+              <Array as="points" />
+            </mxGeometry>
+          </mxCell>
+        </UserObject>
+        <UserObject label="&lt;font face=&quot;Times New Roman&quot;&gt;Запит&lt;/font&gt;" mermaidId="e:ApiService-&gt;TheMealDB#0" mermaidBaseStyle="edgeStyle=orthogonalEdgeStyle;rounded=1;curved=0;startArrow=none;endArrow=block;endSize=8;jumpStyle=arc;jumpSize=12;strokeColor=#000000;html=1;fontSize=16;labelBackgroundColor=#cccccc;fontFamily=Recursive;fontColor=#28253D;exitX=1;exitY=0.36;entryX=0;entryY=0.36;strokeWidth=2;targetPerimeterSpacing=4;" mermaidBaseValue="Запит" id="lufEIjjYoQf6Z1sRl0bh-516">
+          <mxCell edge="1" parent="lufEIjjYoQf6Z1sRl0bh-507" source="lufEIjjYoQf6Z1sRl0bh-513" style="edgeStyle=orthogonalEdgeStyle;rounded=1;curved=0;startArrow=none;endArrow=block;endSize=8;jumpStyle=arc;jumpSize=12;strokeColor=#000000;html=1;fontSize=14;labelBackgroundColor=#cccccc;fontFamily=Recursive;fontColor=#28253D;exitX=1;exitY=0.36;entryX=0;entryY=0.36;strokeWidth=2;targetPerimeterSpacing=4;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DRecursive;" target="lufEIjjYoQf6Z1sRl0bh-514">
+            <mxGeometry relative="1" as="geometry">
+              <Array as="points">
+                <mxPoint x="468" y="514" />
+                <mxPoint x="468" y="510" />
+              </Array>
+            </mxGeometry>
+          </mxCell>
+        </UserObject>
+        <UserObject label="&lt;font face=&quot;Times New Roman&quot;&gt;JSON&lt;/font&gt;" mermaidId="e:TheMealDB-&gt;ApiService#0" mermaidBaseStyle="edgeStyle=orthogonalEdgeStyle;rounded=1;curved=0;dashed=1;dashPattern=2 2;fixDash=1;startArrow=none;endArrow=block;endSize=8;jumpStyle=arc;jumpSize=12;strokeColor=#000000;html=1;fontSize=16;labelBackgroundColor=#cccccc;fontFamily=Recursive;fontColor=#28253D;exitX=0;exitY=0.64;entryX=1;entryY=0.63;strokeWidth=2;targetPerimeterSpacing=4;" mermaidBaseValue="JSON" id="lufEIjjYoQf6Z1sRl0bh-517">
+          <mxCell edge="1" parent="lufEIjjYoQf6Z1sRl0bh-507" source="lufEIjjYoQf6Z1sRl0bh-514" style="edgeStyle=orthogonalEdgeStyle;rounded=1;curved=0;dashed=1;dashPattern=2 2;fixDash=1;startArrow=none;endArrow=block;endSize=8;jumpStyle=arc;jumpSize=12;strokeColor=#000000;html=1;fontSize=14;labelBackgroundColor=#cccccc;fontFamily=Recursive;fontColor=#28253D;exitX=0;exitY=0.64;entryX=1;entryY=0.63;strokeWidth=2;targetPerimeterSpacing=4;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DRecursive;" target="lufEIjjYoQf6Z1sRl0bh-513">
+            <mxGeometry relative="1" as="geometry">
+              <Array as="points">
+                <mxPoint x="488" y="543" />
+              </Array>
+            </mxGeometry>
+          </mxCell>
+        </UserObject>
+        <UserObject label="" mermaidId="e:TheMealDB-&gt;Mapper#0" mermaidBaseStyle="edgeStyle=orthogonalEdgeStyle;rounded=1;curved=0;startArrow=none;endArrow=block;endSize=8;jumpStyle=arc;jumpSize=12;strokeColor=#000000;exitX=1;exitY=0.5;entryX=0;entryY=0.5;strokeWidth=2;targetPerimeterSpacing=4;" mermaidBaseValue="" id="lufEIjjYoQf6Z1sRl0bh-518">
+          <mxCell edge="1" parent="lufEIjjYoQf6Z1sRl0bh-507" source="lufEIjjYoQf6Z1sRl0bh-514" style="edgeStyle=orthogonalEdgeStyle;rounded=1;curved=0;startArrow=none;endArrow=block;endSize=8;jumpStyle=arc;jumpSize=12;strokeColor=#000000;exitX=1;exitY=0.5;entryX=0;entryY=0.5;strokeWidth=2;targetPerimeterSpacing=4;" target="lufEIjjYoQf6Z1sRl0bh-509">
+            <mxGeometry relative="1" as="geometry">
+              <Array as="points" />
+            </mxGeometry>
+          </mxCell>
+        </UserObject>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
