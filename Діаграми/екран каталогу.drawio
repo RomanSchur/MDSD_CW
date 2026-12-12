@@ -1,0 +1,98 @@
+<?xml version='1.0' encoding='utf-8'?>
+<mxfile host="app.diagrams.net" type="device">
+  <diagram id="wireframe" name="Wireframe">
+    <mxGraphModel dx="800" dy="800" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="360" pageHeight="640">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="2" value="СмакоДоставка" style="text;html=1;align=left;verticalAlign=middle;whiteSpace=wrap;fillColor=none;strokeColor=none;fontFamily=Arial;fontSize=16;fontStyle=0;fontColor=#000000;" vertex="1" parent="1">
+          <mxGeometry x="16" y="18" width="240" height="28" as="geometry" />
+        </mxCell>
+        <mxCell id="3" value="Сорт" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#000000;strokeWidth=1.5;fontFamily=Arial;fontSize=12;fontStyle=0;fontColor=#000000;" vertex="1" parent="1">
+          <mxGeometry x="296" y="16" width="48" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="4" value="Пошук страв або закладів" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#000000;strokeWidth=1.5;fontFamily=Arial;fontSize=12;fontStyle=0;fontColor=#000000;" vertex="1" parent="1">
+          <mxGeometry x="16" y="58" width="328" height="38" as="geometry" />
+        </mxCell>
+        <mxCell id="5" value="Усі" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#000000;strokeWidth=1.5;fontFamily=Arial;fontSize=12;fontStyle=0;fontColor=#000000;" vertex="1" parent="1">
+          <mxGeometry x="16" y="108" width="74" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="6" value="Піца" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#000000;strokeWidth=1.5;fontFamily=Arial;fontSize=12;fontStyle=0;fontColor=#000000;" vertex="1" parent="1">
+          <mxGeometry x="98" y="108" width="74" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="7" value="Бургери" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#000000;strokeWidth=1.5;fontFamily=Arial;fontSize=12;fontStyle=0;fontColor=#000000;" vertex="1" parent="1">
+          <mxGeometry x="180" y="108" width="84" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="8" value="Суші" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#000000;strokeWidth=1.5;fontFamily=Arial;fontSize=12;fontStyle=0;fontColor=#000000;" vertex="1" parent="1">
+          <mxGeometry x="272" y="108" width="72" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="9" value="" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#000000;strokeWidth=1.5;fontFamily=Arial;fontSize=12;fontStyle=0;fontColor=#000000;" vertex="1" parent="1">
+          <mxGeometry x="16" y="154" width="328" height="116" as="geometry" />
+        </mxCell>
+        <mxCell id="10" value="Піца Маргарита" style="text;html=1;align=left;verticalAlign=middle;whiteSpace=wrap;fillColor=none;strokeColor=none;fontFamily=Arial;fontSize=13;fontStyle=0;fontColor=#000000;" vertex="1" parent="1">
+          <mxGeometry x="28" y="166" width="220" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="11" value="Італійський Дворик — Піца" style="text;html=1;align=left;verticalAlign=middle;whiteSpace=wrap;fillColor=none;strokeColor=none;fontFamily=Arial;fontSize=11;fontStyle=0;fontColor=#000000;" vertex="1" parent="1">
+          <mxGeometry x="28" y="192" width="240" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="12" value="245.00 грн" style="text;html=1;align=left;verticalAlign=middle;whiteSpace=wrap;fillColor=none;strokeColor=none;fontFamily=Arial;fontSize=13;fontStyle=0;fontColor=#000000;" vertex="1" parent="1">
+          <mxGeometry x="28" y="230" width="120" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="13" value="У кошик" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#000000;strokeWidth=1.5;fontFamily=Arial;fontSize=12;fontStyle=0;fontColor=#000000;" vertex="1" parent="1">
+          <mxGeometry x="228" y="226" width="104" height="32" as="geometry" />
+        </mxCell>
+        <mxCell id="14" value="" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#000000;strokeWidth=1.5;fontFamily=Arial;fontSize=12;fontStyle=0;fontColor=#000000;" vertex="1" parent="1">
+          <mxGeometry x="16" y="284" width="328" height="116" as="geometry" />
+        </mxCell>
+        <mxCell id="15" value="Бургер Подвійний Чеддер" style="text;html=1;align=left;verticalAlign=middle;whiteSpace=wrap;fillColor=none;strokeColor=none;fontFamily=Arial;fontSize=13;fontStyle=0;fontColor=#000000;" vertex="1" parent="1">
+          <mxGeometry x="28" y="296" width="220" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="16" value="Гриль Хаус — Бургери" style="text;html=1;align=left;verticalAlign=middle;whiteSpace=wrap;fillColor=none;strokeColor=none;fontFamily=Arial;fontSize=11;fontStyle=0;fontColor=#000000;" vertex="1" parent="1">
+          <mxGeometry x="28" y="322" width="240" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="17" value="265.00 грн" style="text;html=1;align=left;verticalAlign=middle;whiteSpace=wrap;fillColor=none;strokeColor=none;fontFamily=Arial;fontSize=13;fontStyle=0;fontColor=#000000;" vertex="1" parent="1">
+          <mxGeometry x="28" y="360" width="120" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="18" value="У кошик" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#000000;strokeWidth=1.5;fontFamily=Arial;fontSize=12;fontStyle=0;fontColor=#000000;" vertex="1" parent="1">
+          <mxGeometry x="228" y="356" width="104" height="32" as="geometry" />
+        </mxCell>
+        <mxCell id="19" value="" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#000000;strokeWidth=1.5;fontFamily=Arial;fontSize=12;fontStyle=0;fontColor=#000000;" vertex="1" parent="1">
+          <mxGeometry x="16" y="414" width="328" height="116" as="geometry" />
+        </mxCell>
+        <mxCell id="20" value="Рол Філадельфія Класик" style="text;html=1;align=left;verticalAlign=middle;whiteSpace=wrap;fillColor=none;strokeColor=none;fontFamily=Arial;fontSize=13;fontStyle=0;fontColor=#000000;" vertex="1" parent="1">
+          <mxGeometry x="28" y="426" width="220" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="21" value="Суші Самурай — Суші" style="text;html=1;align=left;verticalAlign=middle;whiteSpace=wrap;fillColor=none;strokeColor=none;fontFamily=Arial;fontSize=11;fontStyle=0;fontColor=#000000;" vertex="1" parent="1">
+          <mxGeometry x="28" y="452" width="240" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="22" value="320.00 грн" style="text;html=1;align=left;verticalAlign=middle;whiteSpace=wrap;fillColor=none;strokeColor=none;fontFamily=Arial;fontSize=13;fontStyle=0;fontColor=#000000;" vertex="1" parent="1">
+          <mxGeometry x="28" y="490" width="120" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="23" value="У кошик" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#000000;strokeWidth=1.5;fontFamily=Arial;fontSize=12;fontStyle=0;fontColor=#000000;" vertex="1" parent="1">
+          <mxGeometry x="228" y="486" width="104" height="32" as="geometry" />
+        </mxCell>
+        <mxCell id="24" value="+" style="ellipse;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#000000;strokeWidth=1.5;fontFamily=Arial;fontSize=12;fontStyle=0;fontColor=#000000;" vertex="1" parent="1">
+          <mxGeometry x="294" y="524" width="46" height="46" as="geometry" />
+        </mxCell>
+        <mxCell id="25" value="" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#000000;strokeWidth=1.5;fontFamily=Arial;fontSize=12;fontStyle=0;fontColor=#000000;" vertex="1" parent="1">
+          <mxGeometry x="0" y="584" width="360" height="56" as="geometry" />
+        </mxCell>
+        <mxCell id="26" value="Меню" style="text;html=1;align=center;verticalAlign=middle;whiteSpace=wrap;fillColor=none;strokeColor=none;fontFamily=Arial;fontSize=11;fontStyle=0;fontColor=#000000;" vertex="1" parent="1">
+          <mxGeometry x="4" y="594" width="68" height="36" as="geometry" />
+        </mxCell>
+        <mxCell id="27" value="Кошик" style="text;html=1;align=center;verticalAlign=middle;whiteSpace=wrap;fillColor=none;strokeColor=none;fontFamily=Arial;fontSize=11;fontStyle=0;fontColor=#000000;" vertex="1" parent="1">
+          <mxGeometry x="76" y="594" width="68" height="36" as="geometry" />
+        </mxCell>
+        <mxCell id="28" value="Замовлення" style="text;html=1;align=center;verticalAlign=middle;whiteSpace=wrap;fillColor=none;strokeColor=none;fontFamily=Arial;fontSize=11;fontStyle=0;fontColor=#000000;" vertex="1" parent="1">
+          <mxGeometry x="148" y="594" width="76" height="36" as="geometry" />
+        </mxCell>
+        <mxCell id="29" value="Ідеї" style="text;html=1;align=center;verticalAlign=middle;whiteSpace=wrap;fillColor=none;strokeColor=none;fontFamily=Arial;fontSize=11;fontStyle=0;fontColor=#000000;" vertex="1" parent="1">
+          <mxGeometry x="228" y="594" width="60" height="36" as="geometry" />
+        </mxCell>
+        <mxCell id="30" value="Профіль" style="text;html=1;align=center;verticalAlign=middle;whiteSpace=wrap;fillColor=none;strokeColor=none;fontFamily=Arial;fontSize=11;fontStyle=0;fontColor=#000000;" vertex="1" parent="1">
+          <mxGeometry x="292" y="594" width="64" height="36" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
