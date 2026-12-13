@@ -1,0 +1,150 @@
+<mxfile host="app.diagrams.net">
+  <diagram name="Сторінка-1" id="d6cJJbL2aaOdLmzQ6HkH">
+    <mxGraphModel dx="2763" dy="1316" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="827" pageHeight="1169" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <UserObject label="" mermaidData="{&#xa;  &quot;data&quot;: &quot;%%{init: {\n  \&quot;theme\&quot;: \&quot;base\&quot;,\n  \&quot;themeVariables\&quot;: {\n    \&quot;primaryColor\&quot;: \&quot;#f2f2f2\&quot;,\n    \&quot;primaryTextColor\&quot;: \&quot;#111111\&quot;,\n    \&quot;primaryBorderColor\&quot;: \&quot;#222222\&quot;,\n    \&quot;lineColor\&quot;: \&quot;#222222\&quot;,\n    \&quot;signalColor\&quot;: \&quot;#222222\&quot;,\n    \&quot;signalTextColor\&quot;: \&quot;#111111\&quot;,\n    \&quot;actorBkg\&quot;: \&quot;#f2f2f2\&quot;,\n    \&quot;actorBorder\&quot;: \&quot;#222222\&quot;,\n    \&quot;actorTextColor\&quot;: \&quot;#111111\&quot;,\n    \&quot;actorLineColor\&quot;: \&quot;#222222\&quot;,\n    \&quot;fontFamily\&quot;: \&quot;Inter, Arial, sans-serif\&quot;,\n    \&quot;fontSize\&quot;: \&quot;14px\&quot;\n  },\n  \&quot;sequence\&quot;: {\n    \&quot;mirrorActors\&quot;: false,\n    \&quot;actorMargin\&quot;: 65,\n    \&quot;messageMargin\&quot;: 38,\n    \&quot;boxMargin\&quot;: 10\n  }\n}}%%\nsequenceDiagram\n    participant Profile as ProfileScreen\n    participant Repo as Repository\n    participant Routes as DeliveryRoutes\n    participant Sync as SyncService\n    participant DB as SQLite DB\n\n    Profile-&gt;&gt;Repo: Натискання «Синхронізувати»\n    Repo-&gt;&gt;Routes: POST /api/sync із знімком Room\n    Routes-&gt;&gt;Sync: sync та перевірка валідності\n    Sync-&gt;&gt;DB: BEGIN TRANSACTION + batch INSERT\n    DB--&gt;&gt;Sync: COMMIT — кількість записів\n    Sync--&gt;&gt;Routes: SyncResponse\n    Routes--&gt;&gt;Repo: 200 OK — оновлення lastSyncTimestamp\n    Repo-&gt;&gt;Routes: GET /api/analytics/{deviceId}\n    Routes-&gt;&gt;DB: SQL SUM, AVG, COUNT та топ-страва\n    DB--&gt;&gt;Profile: Відображення аналітики на ProfileScreen&quot;,&#xa;  &quot;config&quot;: null,&#xa;  &quot;version&quot;: &quot;12&quot;&#xa;}" id="gJMVbBcz4RZ-mWAAv0Ct-1">
+          <mxCell connectable="0" parent="1" style="group;transparentBounds=1;editIcon=1;lockedGroup=0;groupPadding=10;" vertex="1">
+            <mxGeometry as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject label="&lt;font face=&quot;Times New Roman&quot; style=&quot;font-size: 18px;&quot;&gt;ProfileScreen&lt;/font&gt;" mermaidId="n:Profile" mermaidBaseStyle="html=1;shape=umlLifeline;perimeter=lifelinePerimeter;whiteSpace=wrap;container=1;dropTarget=0;collapsible=0;recursiveResize=0;outlineConnect=0;portConstraint=eastwest;newEdgeStyle={&quot;edgeStyle&quot;:&quot;sequenceEdgeStyle&quot;,&quot;libavoidRouting&quot;:0,&quot;curved&quot;:0,&quot;rounded&quot;:0};lifelineDashed=0;strokeWidth=2;rounded=1;absoluteArcSize=1;arcSize=12;lifelineColor=#222222;fillColor=#f2f2f2;strokeColor=#222222;fontColor=#111111;size=73;lifelineMirror=1;fontFamily=Trebuchet MS,Verdana,Arial,sans-serif;fontSize=16;shadow=1;shadowColor=#000000;shadowOffsetX=4;shadowOffsetY=4;shadowBlur=0;shadowOpacity=6;" mermaidBaseValue="ProfileScreen" id="gJMVbBcz4RZ-mWAAv0Ct-2">
+          <mxCell parent="gJMVbBcz4RZ-mWAAv0Ct-1" style="html=1;shape=umlLifeline;perimeter=lifelinePerimeter;whiteSpace=wrap;container=1;dropTarget=0;collapsible=0;recursiveResize=0;outlineConnect=0;portConstraint=eastwest;newEdgeStyle={&quot;edgeStyle&quot;:&quot;sequenceEdgeStyle&quot;,&quot;libavoidRouting&quot;:0,&quot;curved&quot;:0,&quot;rounded&quot;:0};lifelineDashed=0;strokeWidth=2;rounded=1;absoluteArcSize=1;arcSize=12;lifelineColor=#222222;fillColor=#f2f2f2;strokeColor=#222222;fontColor=#111111;size=73;lifelineMirror=1;fontFamily=Trebuchet MS,Verdana,Arial,sans-serif;fontSize=16;shadow=1;shadowColor=#000000;shadowOffsetX=4;shadowOffsetY=4;shadowBlur=0;shadowOpacity=6;" vertex="1">
+            <mxGeometry height="626" width="150" x="30" y="30" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject label="&lt;font face=&quot;Times New Roman&quot; style=&quot;font-size: 18px;&quot;&gt;Repository&lt;/font&gt;" mermaidId="n:Repo" mermaidBaseStyle="html=1;shape=umlLifeline;perimeter=lifelinePerimeter;whiteSpace=wrap;container=1;dropTarget=0;collapsible=0;recursiveResize=0;outlineConnect=0;portConstraint=eastwest;newEdgeStyle={&quot;edgeStyle&quot;:&quot;sequenceEdgeStyle&quot;,&quot;libavoidRouting&quot;:0,&quot;curved&quot;:0,&quot;rounded&quot;:0};lifelineDashed=0;strokeWidth=2;rounded=1;absoluteArcSize=1;arcSize=12;lifelineColor=#222222;fillColor=#f2f2f2;strokeColor=#222222;fontColor=#111111;size=73;lifelineMirror=1;fontFamily=Trebuchet MS,Verdana,Arial,sans-serif;fontSize=16;shadow=1;shadowColor=#000000;shadowOffsetX=4;shadowOffsetY=4;shadowBlur=0;shadowOpacity=6;" mermaidBaseValue="Repository" id="gJMVbBcz4RZ-mWAAv0Ct-3">
+          <mxCell parent="gJMVbBcz4RZ-mWAAv0Ct-1" style="html=1;shape=umlLifeline;perimeter=lifelinePerimeter;whiteSpace=wrap;container=1;dropTarget=0;collapsible=0;recursiveResize=0;outlineConnect=0;portConstraint=eastwest;newEdgeStyle={&quot;edgeStyle&quot;:&quot;sequenceEdgeStyle&quot;,&quot;libavoidRouting&quot;:0,&quot;curved&quot;:0,&quot;rounded&quot;:0};lifelineDashed=0;strokeWidth=2;rounded=1;absoluteArcSize=1;arcSize=12;lifelineColor=#222222;fillColor=#f2f2f2;strokeColor=#222222;fontColor=#111111;size=73;lifelineMirror=1;fontFamily=Trebuchet MS,Verdana,Arial,sans-serif;fontSize=16;shadow=1;shadowColor=#000000;shadowOffsetX=4;shadowOffsetY=4;shadowBlur=0;shadowOpacity=6;" vertex="1">
+            <mxGeometry height="626" width="150" x="302" y="30" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject label="&lt;font face=&quot;Times New Roman&quot;&gt;DeliveryRoutes&lt;/font&gt;" mermaidId="n:Routes" mermaidBaseStyle="html=1;shape=umlLifeline;perimeter=lifelinePerimeter;whiteSpace=wrap;container=1;dropTarget=0;collapsible=0;recursiveResize=0;outlineConnect=0;portConstraint=eastwest;newEdgeStyle={&quot;edgeStyle&quot;:&quot;sequenceEdgeStyle&quot;,&quot;libavoidRouting&quot;:0,&quot;curved&quot;:0,&quot;rounded&quot;:0};lifelineDashed=0;strokeWidth=2;rounded=1;absoluteArcSize=1;arcSize=12;lifelineColor=#222222;fillColor=#f2f2f2;strokeColor=#222222;fontColor=#111111;size=73;lifelineMirror=1;fontFamily=Trebuchet MS,Verdana,Arial,sans-serif;fontSize=16;shadow=1;shadowColor=#000000;shadowOffsetX=4;shadowOffsetY=4;shadowBlur=0;shadowOpacity=6;" mermaidBaseValue="DeliveryRoutes" id="gJMVbBcz4RZ-mWAAv0Ct-4">
+          <mxCell parent="gJMVbBcz4RZ-mWAAv0Ct-1" style="html=1;shape=umlLifeline;perimeter=lifelinePerimeter;whiteSpace=wrap;container=1;dropTarget=0;collapsible=0;recursiveResize=0;outlineConnect=0;portConstraint=eastwest;newEdgeStyle={&quot;edgeStyle&quot;:&quot;sequenceEdgeStyle&quot;,&quot;libavoidRouting&quot;:0,&quot;curved&quot;:0,&quot;rounded&quot;:0};lifelineDashed=0;strokeWidth=2;rounded=1;absoluteArcSize=1;arcSize=12;lifelineColor=#222222;fillColor=#f2f2f2;strokeColor=#222222;fontColor=#111111;size=73;lifelineMirror=1;fontFamily=Trebuchet MS,Verdana,Arial,sans-serif;fontSize=16;shadow=1;shadowColor=#000000;shadowOffsetX=4;shadowOffsetY=4;shadowBlur=0;shadowOpacity=6;" vertex="1">
+            <mxGeometry height="626" width="150" x="643" y="30" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject label="&lt;font face=&quot;Times New Roman&quot;&gt;SyncService&lt;/font&gt;" mermaidId="n:Sync" mermaidBaseStyle="html=1;shape=umlLifeline;perimeter=lifelinePerimeter;whiteSpace=wrap;container=1;dropTarget=0;collapsible=0;recursiveResize=0;outlineConnect=0;portConstraint=eastwest;newEdgeStyle={&quot;edgeStyle&quot;:&quot;sequenceEdgeStyle&quot;,&quot;libavoidRouting&quot;:0,&quot;curved&quot;:0,&quot;rounded&quot;:0};lifelineDashed=0;strokeWidth=2;rounded=1;absoluteArcSize=1;arcSize=12;lifelineColor=#222222;fillColor=#f2f2f2;strokeColor=#222222;fontColor=#111111;size=73;lifelineMirror=1;fontFamily=Trebuchet MS,Verdana,Arial,sans-serif;fontSize=16;shadow=1;shadowColor=#000000;shadowOffsetX=4;shadowOffsetY=4;shadowBlur=0;shadowOpacity=6;" mermaidBaseValue="SyncService" id="gJMVbBcz4RZ-mWAAv0Ct-5">
+          <mxCell parent="gJMVbBcz4RZ-mWAAv0Ct-1" style="html=1;shape=umlLifeline;perimeter=lifelinePerimeter;whiteSpace=wrap;container=1;dropTarget=0;collapsible=0;recursiveResize=0;outlineConnect=0;portConstraint=eastwest;newEdgeStyle={&quot;edgeStyle&quot;:&quot;sequenceEdgeStyle&quot;,&quot;libavoidRouting&quot;:0,&quot;curved&quot;:0,&quot;rounded&quot;:0};lifelineDashed=0;strokeWidth=2;rounded=1;absoluteArcSize=1;arcSize=12;lifelineColor=#222222;fillColor=#f2f2f2;strokeColor=#222222;fontColor=#111111;size=73;lifelineMirror=1;fontFamily=Trebuchet MS,Verdana,Arial,sans-serif;fontSize=16;shadow=1;shadowColor=#000000;shadowOffsetX=4;shadowOffsetY=4;shadowBlur=0;shadowOpacity=6;" vertex="1">
+            <mxGeometry height="626" width="150" x="904" y="30" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject label="&lt;font face=&quot;Times New Roman&quot;&gt;SQLite DB&lt;/font&gt;" mermaidId="n:DB" mermaidBaseStyle="html=1;shape=umlLifeline;perimeter=lifelinePerimeter;whiteSpace=wrap;container=1;dropTarget=0;collapsible=0;recursiveResize=0;outlineConnect=0;portConstraint=eastwest;newEdgeStyle={&quot;edgeStyle&quot;:&quot;sequenceEdgeStyle&quot;,&quot;libavoidRouting&quot;:0,&quot;curved&quot;:0,&quot;rounded&quot;:0};lifelineDashed=0;strokeWidth=2;rounded=1;absoluteArcSize=1;arcSize=12;lifelineColor=#222222;fillColor=#f2f2f2;strokeColor=#222222;fontColor=#111111;size=73;lifelineMirror=1;fontFamily=Trebuchet MS,Verdana,Arial,sans-serif;fontSize=16;shadow=1;shadowColor=#000000;shadowOffsetX=4;shadowOffsetY=4;shadowBlur=0;shadowOpacity=6;" mermaidBaseValue="SQLite DB" id="gJMVbBcz4RZ-mWAAv0Ct-6">
+          <mxCell parent="gJMVbBcz4RZ-mWAAv0Ct-1" style="html=1;shape=umlLifeline;perimeter=lifelinePerimeter;whiteSpace=wrap;container=1;dropTarget=0;collapsible=0;recursiveResize=0;outlineConnect=0;portConstraint=eastwest;newEdgeStyle={&quot;edgeStyle&quot;:&quot;sequenceEdgeStyle&quot;,&quot;libavoidRouting&quot;:0,&quot;curved&quot;:0,&quot;rounded&quot;:0};lifelineDashed=0;strokeWidth=2;rounded=1;absoluteArcSize=1;arcSize=12;lifelineColor=#222222;fillColor=#f2f2f2;strokeColor=#222222;fontColor=#111111;size=73;lifelineMirror=1;fontFamily=Trebuchet MS,Verdana,Arial,sans-serif;fontSize=16;shadow=1;shadowColor=#000000;shadowOffsetX=4;shadowOffsetY=4;shadowBlur=0;shadowOpacity=6;" vertex="1">
+            <mxGeometry height="626" width="150" x="1213" y="30" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject label="Натискання «Синхронізувати»" mermaidId="e:Profile-&gt;Repo#0" mermaidBaseStyle="endArrow=block;endSize=9;verticalAlign=bottom;spacingBottom=2;edgeStyle=sequenceEdgeStyle;libavoidRouting=0;curved=0;rounded=0;fontSize=16;labelBackgroundColor=none;strokeWidth=1.5;strokeColor=#222222;fontColor=#111111;fontFamily=Trebuchet MS,Verdana,Arial,sans-serif;" mermaidBaseValue="Натискання «Синхронізувати»" id="gJMVbBcz4RZ-mWAAv0Ct-7">
+          <mxCell edge="1" parent="gJMVbBcz4RZ-mWAAv0Ct-1" source="gJMVbBcz4RZ-mWAAv0Ct-2" style="endArrow=block;endSize=9;verticalAlign=bottom;spacingBottom=2;edgeStyle=sequenceEdgeStyle;libavoidRouting=0;curved=0;rounded=0;fontSize=16;labelBackgroundColor=none;strokeWidth=1.5;strokeColor=#222222;fontColor=#111111;fontFamily=Trebuchet MS,Verdana,Arial,sans-serif;" target="gJMVbBcz4RZ-mWAAv0Ct-3">
+            <mxGeometry relative="1" as="geometry">
+              <Array as="points">
+                <mxPoint x="241" y="149" />
+              </Array>
+              <mxPoint x="105" y="149" as="sourcePoint" />
+              <mxPoint x="377" y="149" as="targetPoint" />
+            </mxGeometry>
+          </mxCell>
+        </UserObject>
+        <UserObject label="POST /api/sync із знімком Room" mermaidId="e:Repo-&gt;Routes#0" mermaidBaseStyle="endArrow=block;endSize=9;verticalAlign=bottom;spacingBottom=2;edgeStyle=sequenceEdgeStyle;libavoidRouting=0;curved=0;rounded=0;fontSize=16;labelBackgroundColor=none;strokeWidth=1.5;strokeColor=#222222;fontColor=#111111;fontFamily=Trebuchet MS,Verdana,Arial,sans-serif;" mermaidBaseValue="POST /api/sync із знімком Room" id="gJMVbBcz4RZ-mWAAv0Ct-8">
+          <mxCell edge="1" parent="gJMVbBcz4RZ-mWAAv0Ct-1" source="gJMVbBcz4RZ-mWAAv0Ct-3" style="endArrow=block;endSize=9;verticalAlign=bottom;spacingBottom=2;edgeStyle=sequenceEdgeStyle;libavoidRouting=0;curved=0;rounded=0;fontSize=16;labelBackgroundColor=none;strokeWidth=1.5;strokeColor=#222222;fontColor=#111111;fontFamily=Trebuchet MS,Verdana,Arial,sans-serif;" target="gJMVbBcz4RZ-mWAAv0Ct-4">
+            <mxGeometry relative="1" as="geometry">
+              <Array as="points">
+                <mxPoint x="548" y="195" />
+              </Array>
+              <mxPoint x="377" y="195" as="sourcePoint" />
+              <mxPoint x="718" y="195" as="targetPoint" />
+            </mxGeometry>
+          </mxCell>
+        </UserObject>
+        <UserObject label="sync та перевірка валідності" mermaidId="e:Routes-&gt;Sync#0" mermaidBaseStyle="endArrow=block;endSize=9;verticalAlign=bottom;spacingBottom=2;edgeStyle=sequenceEdgeStyle;libavoidRouting=0;curved=0;rounded=0;fontSize=16;labelBackgroundColor=none;strokeWidth=1.5;strokeColor=#222222;fontColor=#111111;fontFamily=Trebuchet MS,Verdana,Arial,sans-serif;" mermaidBaseValue="sync та перевірка валідності" id="gJMVbBcz4RZ-mWAAv0Ct-9">
+          <mxCell edge="1" parent="gJMVbBcz4RZ-mWAAv0Ct-1" source="gJMVbBcz4RZ-mWAAv0Ct-4" style="endArrow=block;endSize=9;verticalAlign=bottom;spacingBottom=2;edgeStyle=sequenceEdgeStyle;libavoidRouting=0;curved=0;rounded=0;fontSize=16;labelBackgroundColor=none;strokeWidth=1.5;strokeColor=#222222;fontColor=#111111;fontFamily=Trebuchet MS,Verdana,Arial,sans-serif;" target="gJMVbBcz4RZ-mWAAv0Ct-5">
+            <mxGeometry relative="1" as="geometry">
+              <Array as="points">
+                <mxPoint x="849" y="241" />
+              </Array>
+              <mxPoint x="718" y="241" as="sourcePoint" />
+              <mxPoint x="979" y="241" as="targetPoint" />
+            </mxGeometry>
+          </mxCell>
+        </UserObject>
+        <UserObject label="BEGIN TRANSACTION + batch INSERT" mermaidId="e:Sync-&gt;DB#0" mermaidBaseStyle="endArrow=block;endSize=9;verticalAlign=bottom;spacingBottom=2;edgeStyle=sequenceEdgeStyle;libavoidRouting=0;curved=0;rounded=0;fontSize=16;labelBackgroundColor=none;strokeWidth=1.5;strokeColor=#222222;fontColor=#111111;fontFamily=Trebuchet MS,Verdana,Arial,sans-serif;" mermaidBaseValue="BEGIN TRANSACTION + batch INSERT" id="gJMVbBcz4RZ-mWAAv0Ct-10">
+          <mxCell edge="1" parent="gJMVbBcz4RZ-mWAAv0Ct-1" source="gJMVbBcz4RZ-mWAAv0Ct-5" style="endArrow=block;endSize=9;verticalAlign=bottom;spacingBottom=2;edgeStyle=sequenceEdgeStyle;libavoidRouting=0;curved=0;rounded=0;fontSize=16;labelBackgroundColor=none;strokeWidth=1.5;strokeColor=#222222;fontColor=#111111;fontFamily=Trebuchet MS,Verdana,Arial,sans-serif;" target="gJMVbBcz4RZ-mWAAv0Ct-6">
+            <mxGeometry relative="1" as="geometry">
+              <Array as="points">
+                <mxPoint x="1134" y="287" />
+              </Array>
+              <mxPoint x="979" y="287" as="sourcePoint" />
+              <mxPoint x="1288" y="287" as="targetPoint" />
+            </mxGeometry>
+          </mxCell>
+        </UserObject>
+        <UserObject label="COMMIT — кількість записів" mermaidId="e:DB-&gt;Sync#0" mermaidBaseStyle="dashed=1;fixDash=1;dashPattern=3 3;endArrow=block;endSize=9;verticalAlign=bottom;spacingBottom=2;edgeStyle=sequenceEdgeStyle;libavoidRouting=0;curved=0;rounded=0;fontSize=16;labelBackgroundColor=none;strokeWidth=1.5;strokeColor=#222222;fontColor=#111111;fontFamily=Trebuchet MS,Verdana,Arial,sans-serif;" mermaidBaseValue="COMMIT — кількість записів" id="gJMVbBcz4RZ-mWAAv0Ct-11">
+          <mxCell edge="1" parent="gJMVbBcz4RZ-mWAAv0Ct-1" source="gJMVbBcz4RZ-mWAAv0Ct-6" style="dashed=1;fixDash=1;dashPattern=3 3;endArrow=block;endSize=9;verticalAlign=bottom;spacingBottom=2;edgeStyle=sequenceEdgeStyle;libavoidRouting=0;curved=0;rounded=0;fontSize=16;labelBackgroundColor=none;strokeWidth=1.5;strokeColor=#222222;fontColor=#111111;fontFamily=Trebuchet MS,Verdana,Arial,sans-serif;" target="gJMVbBcz4RZ-mWAAv0Ct-5">
+            <mxGeometry relative="1" as="geometry">
+              <Array as="points">
+                <mxPoint x="1134" y="333" />
+              </Array>
+              <mxPoint x="1288" y="333" as="sourcePoint" />
+              <mxPoint x="979" y="333" as="targetPoint" />
+            </mxGeometry>
+          </mxCell>
+        </UserObject>
+        <UserObject label="SyncResponse" mermaidId="e:Sync-&gt;Routes#0" mermaidBaseStyle="dashed=1;fixDash=1;dashPattern=3 3;endArrow=block;endSize=9;verticalAlign=bottom;spacingBottom=2;edgeStyle=sequenceEdgeStyle;libavoidRouting=0;curved=0;rounded=0;fontSize=16;labelBackgroundColor=none;strokeWidth=1.5;strokeColor=#222222;fontColor=#111111;fontFamily=Trebuchet MS,Verdana,Arial,sans-serif;" mermaidBaseValue="SyncResponse" id="gJMVbBcz4RZ-mWAAv0Ct-12">
+          <mxCell edge="1" parent="gJMVbBcz4RZ-mWAAv0Ct-1" source="gJMVbBcz4RZ-mWAAv0Ct-5" style="dashed=1;fixDash=1;dashPattern=3 3;endArrow=block;endSize=9;verticalAlign=bottom;spacingBottom=2;edgeStyle=sequenceEdgeStyle;libavoidRouting=0;curved=0;rounded=0;fontSize=16;labelBackgroundColor=none;strokeWidth=1.5;strokeColor=#222222;fontColor=#111111;fontFamily=Trebuchet MS,Verdana,Arial,sans-serif;" target="gJMVbBcz4RZ-mWAAv0Ct-4">
+            <mxGeometry relative="1" as="geometry">
+              <Array as="points">
+                <mxPoint x="849" y="379" />
+              </Array>
+              <mxPoint x="979" y="379" as="sourcePoint" />
+              <mxPoint x="718" y="379" as="targetPoint" />
+            </mxGeometry>
+          </mxCell>
+        </UserObject>
+        <UserObject label="200 OK — оновлення lastSyncTimestamp" mermaidId="e:Routes-&gt;Repo#0" mermaidBaseStyle="dashed=1;fixDash=1;dashPattern=3 3;endArrow=block;endSize=9;verticalAlign=bottom;spacingBottom=2;edgeStyle=sequenceEdgeStyle;libavoidRouting=0;curved=0;rounded=0;fontSize=16;labelBackgroundColor=none;strokeWidth=1.5;strokeColor=#222222;fontColor=#111111;fontFamily=Trebuchet MS,Verdana,Arial,sans-serif;" mermaidBaseValue="200 OK — оновлення lastSyncTimestamp" id="gJMVbBcz4RZ-mWAAv0Ct-13">
+          <mxCell edge="1" parent="gJMVbBcz4RZ-mWAAv0Ct-1" source="gJMVbBcz4RZ-mWAAv0Ct-4" style="dashed=1;fixDash=1;dashPattern=3 3;endArrow=block;endSize=9;verticalAlign=bottom;spacingBottom=2;edgeStyle=sequenceEdgeStyle;libavoidRouting=0;curved=0;rounded=0;fontSize=16;labelBackgroundColor=none;strokeWidth=1.5;strokeColor=#222222;fontColor=#111111;fontFamily=Trebuchet MS,Verdana,Arial,sans-serif;" target="gJMVbBcz4RZ-mWAAv0Ct-3">
+            <mxGeometry relative="1" as="geometry">
+              <Array as="points">
+                <mxPoint x="548" y="425" />
+              </Array>
+              <mxPoint x="718" y="425" as="sourcePoint" />
+              <mxPoint x="377" y="425" as="targetPoint" />
+            </mxGeometry>
+          </mxCell>
+        </UserObject>
+        <UserObject label="GET /api/analytics/{deviceId}" mermaidId="e:Repo-&gt;Routes#1" mermaidBaseStyle="endArrow=block;endSize=9;verticalAlign=bottom;spacingBottom=2;edgeStyle=sequenceEdgeStyle;libavoidRouting=0;curved=0;rounded=0;fontSize=16;labelBackgroundColor=none;strokeWidth=1.5;strokeColor=#222222;fontColor=#111111;fontFamily=Trebuchet MS,Verdana,Arial,sans-serif;" mermaidBaseValue="GET /api/analytics/{deviceId}" id="gJMVbBcz4RZ-mWAAv0Ct-14">
+          <mxCell edge="1" parent="gJMVbBcz4RZ-mWAAv0Ct-1" source="gJMVbBcz4RZ-mWAAv0Ct-3" style="endArrow=block;endSize=9;verticalAlign=bottom;spacingBottom=2;edgeStyle=sequenceEdgeStyle;libavoidRouting=0;curved=0;rounded=0;fontSize=16;labelBackgroundColor=none;strokeWidth=1.5;strokeColor=#222222;fontColor=#111111;fontFamily=Trebuchet MS,Verdana,Arial,sans-serif;" target="gJMVbBcz4RZ-mWAAv0Ct-4">
+            <mxGeometry relative="1" as="geometry">
+              <Array as="points">
+                <mxPoint x="548" y="471" />
+              </Array>
+              <mxPoint x="377" y="471" as="sourcePoint" />
+              <mxPoint x="718" y="471" as="targetPoint" />
+            </mxGeometry>
+          </mxCell>
+        </UserObject>
+        <UserObject label="SQL SUM, AVG, COUNT та топ-страва" mermaidId="e:Routes-&gt;DB#0" mermaidBaseStyle="endArrow=block;endSize=9;verticalAlign=bottom;spacingBottom=2;edgeStyle=sequenceEdgeStyle;libavoidRouting=0;curved=0;rounded=0;fontSize=16;labelBackgroundColor=none;strokeWidth=1.5;strokeColor=#222222;fontColor=#111111;fontFamily=Trebuchet MS,Verdana,Arial,sans-serif;" mermaidBaseValue="SQL SUM, AVG, COUNT та топ-страва" id="gJMVbBcz4RZ-mWAAv0Ct-15">
+          <mxCell edge="1" parent="gJMVbBcz4RZ-mWAAv0Ct-1" source="gJMVbBcz4RZ-mWAAv0Ct-4" style="endArrow=block;endSize=9;verticalAlign=bottom;spacingBottom=2;edgeStyle=sequenceEdgeStyle;libavoidRouting=0;curved=0;rounded=0;fontSize=16;labelBackgroundColor=none;strokeWidth=1.5;strokeColor=#222222;fontColor=#111111;fontFamily=Trebuchet MS,Verdana,Arial,sans-serif;" target="gJMVbBcz4RZ-mWAAv0Ct-6">
+            <mxGeometry relative="1" as="geometry">
+              <Array as="points">
+                <mxPoint x="1003" y="517" />
+              </Array>
+              <mxPoint x="718" y="517" as="sourcePoint" />
+              <mxPoint x="1288" y="517" as="targetPoint" />
+            </mxGeometry>
+          </mxCell>
+        </UserObject>
+        <UserObject label="Відображення аналітики на ProfileScreen" mermaidId="e:DB-&gt;Profile#0" mermaidBaseStyle="dashed=1;fixDash=1;dashPattern=3 3;endArrow=block;endSize=9;verticalAlign=bottom;spacingBottom=2;edgeStyle=sequenceEdgeStyle;libavoidRouting=0;curved=0;rounded=0;fontSize=16;labelBackgroundColor=none;strokeWidth=1.5;strokeColor=#222222;fontColor=#111111;fontFamily=Trebuchet MS,Verdana,Arial,sans-serif;" mermaidBaseValue="Відображення аналітики на ProfileScreen" id="gJMVbBcz4RZ-mWAAv0Ct-16">
+          <mxCell edge="1" parent="gJMVbBcz4RZ-mWAAv0Ct-1" source="gJMVbBcz4RZ-mWAAv0Ct-6" style="dashed=1;fixDash=1;dashPattern=3 3;endArrow=block;endSize=9;verticalAlign=bottom;spacingBottom=2;edgeStyle=sequenceEdgeStyle;libavoidRouting=0;curved=0;rounded=0;fontSize=16;labelBackgroundColor=none;strokeWidth=1.5;strokeColor=#222222;fontColor=#111111;fontFamily=Trebuchet MS,Verdana,Arial,sans-serif;" target="gJMVbBcz4RZ-mWAAv0Ct-2">
+            <mxGeometry relative="1" as="geometry">
+              <Array as="points">
+                <mxPoint x="697" y="563" />
+              </Array>
+              <mxPoint x="1288" y="563" as="sourcePoint" />
+              <mxPoint x="105" y="563" as="targetPoint" />
+            </mxGeometry>
+          </mxCell>
+        </UserObject>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
